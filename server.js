@@ -5,6 +5,7 @@ import cors from "cors"
 import mongoose from "mongoose"
 import userrouter from "./routes/user.js"
 import productrouter from "./routes/product.js"
+import orderrouter from "./routes/order.js"
 
 const app=express()
 const port=6089
@@ -23,4 +24,5 @@ const connectDB=async()=>{
 connectDB();
 app.use(userrouter)
 app.use(productrouter)
+app.use(orderrouter)
 app.listen(port,()=>console.log(`http://localhost:${port}/`))
